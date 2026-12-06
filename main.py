@@ -96,6 +96,11 @@ class Ledger:
                     if q > 0:
                         self.btc -= amount
                         self.qty[asset] += q
+                        # Cost basis is the fill price (this candle's open),
+                        # not the decision-time close: exits are measured
+                        # from what the position actually cost.
+                        self.pos[asset]["entry"] = open_
+                        self.pos[asset]["peak"] = open_
                 else:
                     self.btc += after_fee(value(amount, open_))
                     self.qty[asset] -= amount
